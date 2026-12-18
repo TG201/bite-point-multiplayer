@@ -11,7 +11,7 @@ const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const makeId = n => Array.from({ length: n }, () => alphabet[Math.random() * alphabet.length | 0]).join('');
 
 function send(ws, data) { if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(data)); }
-function publicPlayer(c) { return { id:c.id, name:c.name, room:c.room, rid:c.rid, z:c.z, x:c.x, p:c.p, res:c.res }; }
+function publicPlayer(c) { return { id:c.id, name:c.name, room:c.room, rid:c.rid, z:c.z, x:c.x, p:c.p, lap:c.lap, laps:c.laps, car:c.car, res:c.res }; }
 function snapshot() {
   const players = [...clients.values()].map(publicPlayer);
   for (const ws of clients.keys()) send(ws, { type:'snapshot', self:clients.get(ws).id, players });
@@ -53,13 +53,14 @@ function handle(ws, raw) {
   const room=c.room&&rooms.get(c.room);if(!room)return;
   if (m.type==='start') {
     if(room.host!==ws){fail(ws,'Only the room host can start the race.');return;}
-    const lv=Number(m.lv);if(!Number.isInteger(lv)||lv<0||lv>19){fail(ws,'Choose a valid track.');return;}
-    room.rid=makeId(8);room.lv=lv;
-    for(const member of room.members){const player=clients.get(member);if(player){player.rid=room.rid;player.res=null;player.p=0;player.z=0;player.x=0;}send(member,{type:'start',code:room.code,rid:room.rid,lv});}
+    const lv=Number(m.lv),laps=Number(m.laps);if(!Number.isInteger(lv)||lv<0||lv>23){fail(ws,'Choose a valid track.');return;}
+    if(![1,3,5,10].includes(laps)){fail(ws,'Choose 1, 3, 5, or 10 laps.');return;}
+    room.rid=makeId(8);room.lv=lv;room.laps=laps;
+    for(const member of room.members){const player=clients.get(member);if(player){player.rid=room.rid;player.res=null;player.p=0;player.z=0;player.x=0;player.lap=1;player.laps=laps;}send(member,{type:'start',code:room.code,rid:room.rid,lv,laps});}
     snapshot();return;
   }
   if (m.type==='state' && c.rid===room.rid) {
-    c.z=finite(m.z,0,-100000,100000);c.x=finite(m.x,0,-20,20);c.p=finite(m.p,0,0,100);c.res=m.res===null?null:finite(m.res,null,-1,100000);snapshot();
+    c.z=finite(m.z,0,-100000,100000);c.x=finite(m.x,0,-20,20);c.p=finite(m.p,0,0,100);c.lap=finite(m.lap,1,1,100);c.laps=finite(m.laps,1,1,10);c.car=['stock','super','gt','formula'].includes(m.car)?m.car:'stock';c.res=m.res===null?null:finite(m.res,null,-1,100000);snapshot();
   }
 }
 function finite(v, fallback, min, max) { const n=Number(v);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback; }
@@ -76,7 +77,7 @@ server.on('upgrade',(req,socket,head)=>{
   wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));
 });
 wss.on('connection',ws=>{
-  const c={ws,id:makeId(10),name:'Driver',room:null,rid:null,z:0,x:0,p:0,res:null};clients.set(ws,c);send(ws,{type:'hello',id:c.id});
+  const c={ws,id:makeId(10),name:'Driver',room:null,rid:null,z:0,x:0,p:0,lap:1,laps:1,car:'stock',res:null};clients.set(ws,c);send(ws,{type:'hello',id:c.id});
   ws.on('message',raw=>handle(ws,raw));
   ws.on('close',()=>{detach(c);clients.delete(ws);snapshot();});
   ws.on('error',()=>{});

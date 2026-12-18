@@ -2,6 +2,8 @@
 
 This version uses a normal WebSocket server. Players can visit the same hosted site from regular browsers, create or join rooms by code, and race together. Up to 8 players can join a room.
 
+The game includes the original manual-driving levels, a garage with four car styles (including a supercar and formula-style racer), and four Grand Prix circuits: Coastal, Neon City, Alpine, and Desert. Circuit races support 1, 3, 5, or 10 laps.
+
 ## Run it on your computer
 
 Install Node.js 18 or newer, open a terminal in this folder, then run:
@@ -27,5 +29,6 @@ Set the host's start command to `npm start`. The site serves the game and its `/
 
 - The host chooses a track and starts the race; everyone in the room starts together.
 - The room code is six characters. The server limits each room to 8 players.
-- The game synchronizes positions and results. Each browser runs its own driving physics locally.
+- Circuit hosts choose the track and lap count before starting. Everyone gets the same countdown.
+- The game synchronizes car positions, selected car style, laps, and results. Each browser runs its own driving physics locally.
 - Keep all three files in the same folder when running or deploying.
