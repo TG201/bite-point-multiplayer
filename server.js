@@ -60,7 +60,7 @@ function handle(ws, raw) {
     snapshot();return;
   }
   if (m.type==='state' && c.rid===room.rid) {
-    c.z=finite(m.z,0,-100000,100000);c.x=finite(m.x,0,-20,20);c.p=finite(m.p,0,0,100);c.lap=finite(m.lap,1,1,100);c.laps=finite(m.laps,1,1,10);c.car=['stock','super','gt','formula'].includes(m.car)?m.car:'stock';c.res=m.res===null?null:finite(m.res,null,-1,100000);snapshot();
+    c.z=finite(m.z,0,-100000,100000);c.x=finite(m.x,0,-20,20);c.p=finite(m.p,0,0,100);c.lap=finite(m.lap,1,1,100);c.laps=finite(m.laps,1,1,10);c.car=['stock','super','gt','formula','mercedes','bmw','tata'].includes(m.car)?m.car:'stock';c.res=m.res===null?null:finite(m.res,null,-1,100000);snapshot();
   }
 }
 function finite(v, fallback, min, max) { const n=Number(v);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback; }

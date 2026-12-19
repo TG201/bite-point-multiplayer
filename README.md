@@ -2,7 +2,7 @@
 
 This version uses a normal WebSocket server. Players can visit the same hosted site from regular browsers, create or join rooms by code, and race together. Up to 8 players can join a room.
 
-The game includes the original manual-driving levels, a garage with four car styles (including a supercar and formula-style racer), and four Grand Prix circuits: Coastal, Neon City, Alpine, and Desert. Circuit races support 1, 3, 5, or 10 laps.
+The game includes the original manual-driving levels, a garage with seven car styles, and four Grand Prix circuits: Coastal, Neon City, Alpine, and Desert. Circuit races support 1, 3, 5, or 10 laps. It also has a city free-drive mode with steering and reverse, plus Follow, Driver POV, and adjustable Orbit camera views. The garage includes Mercedes-inspired, BMW-inspired, and Tata-inspired designs.
 
 ## Run it on your computer
 
