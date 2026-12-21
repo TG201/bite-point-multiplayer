@@ -1,8 +1,8 @@
 # Bite Point multiplayer
 
-This version uses a normal WebSocket server. Players can visit the same hosted site from regular browsers, create or join rooms by code, and race together. Up to 8 players can join a room.
+This version uses a normal WebSocket server, so friends can visit the same hosted site in regular browsers, create or join a four-letter room code, and race together. Up to 8 players can join a room. It does not depend on a shared Claude session.
 
-The game includes the original manual-driving levels, a garage with seven car styles, and four Grand Prix circuits: Coastal, Neon City, Alpine, and Desert. Circuit races support 1, 3, 5, or 10 laps. It also has a city free-drive mode with steering and reverse, plus Follow, Driver POV, and adjustable Orbit camera views. The garage includes Mercedes-inspired, BMW-inspired, and Tata-inspired designs.
+The game includes 23 manual-driving levels, 14 selectable car styles, traffic, and four Grand Prix circuits: Harbour Oval, Hill Circuit, Night Ring, and Snow Loop. Circuit races support 1, 2, 3, or 5 laps.
 
 ## Run it on your computer
 
@@ -28,7 +28,7 @@ Set the host's start command to `npm start`. The site serves the game and its `/
 ## Notes
 
 - The host chooses a track and starts the race; everyone in the room starts together.
-- The room code is six characters. The server limits each room to 8 players.
+- The room code is four letters. The server limits each room to 8 players.
 - Circuit hosts choose the track and lap count before starting. Everyone gets the same countdown.
 - The game synchronizes car positions, selected car style, laps, and results. Each browser runs its own driving physics locally.
 - Keep all three files in the same folder when running or deploying.
