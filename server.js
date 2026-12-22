@@ -5,6 +5,7 @@ const { WebSocketServer, WebSocket } = require('ws');
 
 const PORT = Number(process.env.PORT || 3000);
 const PAGE = path.join(__dirname, 'Bite Point Multiplayer.html');
+const VERIFY_FILE = 'googleacc86d5d9c258827.html';
 const clients = new Map();
 const rooms = new Map();
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -74,8 +75,14 @@ function cleanColor(v) { return /^#[0-9a-f]{6}$/i.test(String(v||''))?String(v):
 function cleanCar(v) { return ['hatch','bubble','sedan','taxi','suv','pickup','van','rally','coupe','police','muscle','sports','truck','hyper'].includes(v)?v:'hatch'; }
 
 const server=http.createServer((req,res)=>{
-  if(req.url==='/'||req.url==='/index.html'){
+  const pathname=String(req.url||'/').split('?')[0];
+  if(pathname==='/'||pathname==='/index.html'){
     fs.createReadStream(PAGE).on('error',()=>{res.writeHead(500);res.end('Game file missing');}).pipe(res);
+  } else if(pathname===`/${VERIFY_FILE}`){
+    fs.readFile(path.join(__dirname,VERIFY_FILE),(err,body)=>{
+      if(err){res.writeHead(404,{'Content-Type':'text/plain'});res.end('Not found');return;}
+      res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(body);
+    });
   } else {res.writeHead(404,{'Content-Type':'text/plain'});res.end('Not found');}
 });
 const wss=new WebSocketServer({noServer:true,maxPayload:4096});
