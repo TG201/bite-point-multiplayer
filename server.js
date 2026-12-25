@@ -78,6 +78,11 @@ const server=http.createServer((req,res)=>{
   const pathname=String(req.url||'/').split('?')[0];
   if(pathname==='/'||pathname==='/index.html'){
     fs.createReadStream(PAGE).on('error',()=>{res.writeHead(500);res.end('Game file missing');}).pipe(res);
+  } else if(pathname==='/sitemap.xml'){
+    fs.readFile(path.join(__dirname,'sitemap.xml'),(err,body)=>{
+      if(err){res.writeHead(404,{'Content-Type':'text/plain'});res.end('Not found');return;}
+      res.writeHead(200,{'Content-Type':'application/xml; charset=utf-8'});res.end(body);
+    });
   } else if(pathname===`/${VERIFY_FILE}`){
     fs.readFile(path.join(__dirname,VERIFY_FILE),(err,body)=>{
       if(err){res.writeHead(404,{'Content-Type':'text/plain'});res.end('Not found');return;}
